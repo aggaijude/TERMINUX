@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERMINUX — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0A0E0C',
+        'surface': '#111714',
+        'surface-elevated': '#18201C',
+        'surface-tint': '#14221B',
+        'border': '#1F2A24',
+        'border-subtle': '#16201B',
+        'primary': '#39FF88',
+        'on-primary': '#00210B',
+        'primary-dim': '#2BA862',
+        'secondary': '#22D3EE',
+        'on-secondary': '#00242A',
+        'warning': '#FFB020',
+        'on-warning': '#241A00',
+        'error': '#FF4D5E',
+        'on-error': '#2A0005',
+        'purple': '#A78BFA',
+        'on-purple': '#1E1042',
+        'network': '#60A5FA',
+        'on-network': '#0A1E3A',
+        'on-surface': '#E2ECE6',
+        'on-surface-muted': '#83968B',
+        'on-surface-dim': '#758A7E',
+        'cyan-tint': '#0E252A',
+        'cyan-tint-mid': '#12363E',
+        'cyan-tint-high': '#164A56',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'headline': ['"JetBrains Mono"', 'sans-serif'],
+        'title': ['"JetBrains Mono"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-stat': ['26px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'cursor-blink': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'cursor-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'cursor-blink': 'steps(2, start)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .cursor-blink { animation: blink 1s steps(2, start) infinite; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] max-w-[412px] mx-auto bg-background flex flex-col gap-gutter-md p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header with Back -->
+    <header class="border-b border-border pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div>
+        <p class="font-mono text-label-md text-primary-dim">root@terminux:~$ config --edit</p>
+        <h1 class="font-headline text-headline-lg text-on-surface mt-0.5">
+          SETTINGS<span class="text-primary cursor-blink ml-0.5">▌</span>
+        </h1>
+      </div>
+      <a href="../dashboard/Dashboard.html" class="px-2.5 py-1.5 bg-surface border border-border rounded font-mono text-label-md text-on-surface-muted hover:text-primary hover:border-primary">
+        &lt; BACK
+      </a>
+    </header>
+
+    <!-- Monitoring Section -->
+    <section class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 class="font-mono text-label-md text-primary uppercase">MONITORING</h2>
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-md text-on-surface">Sampling interval</span>
+        <span class="font-mono text-label-md text-primary tabular-nums">1000 ms</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-md text-on-surface">Graph history length</span>
+        <div class="inline-flex bg-background border border-border rounded-sm p-0.5 font-mono text-label-sm">
+          <button type="button" class="px-2 py-0.5 text-on-surface-muted">30s</button>
+          <button type="button" class="px-2 py-0.5 bg-surface-tint text-primary rounded-sm">60s</button>
+          <button type="button" class="px-2 py-0.5 text-on-surface-muted">5m</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-md text-on-surface">Pause when screen off</span>
+        <button type="button" role="switch" aria-checked="true" aria-label="Pause sampling when screen off" class="relative inline-flex items-center w-10 h-5 rounded-full bg-primary border border-primary"><span class="inline-block w-3.5 h-3.5 translate-x-5 rounded-full bg-on-primary"></span></button>
+      </div>
+    </section>
+
+    <!-- Access & Power Mode -->
+    <section class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 class="font-mono text-label-md text-primary uppercase">ACCESS &amp; POWER MODE</h2>
+      <div class="bg-background border border-primary-dim rounded-sm p-2.5 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-title-sm text-primary">Shizuku Connected</p>
+          <p class="font-mono text-label-sm text-on-surface-muted">v13.5.4 · ADB wireless bridge</p>
+        </div>
+        <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm border border-primary text-primary">[ACTIVE]</span>
+      </div>
+      <div class="flex items-center justify-between font-mono text-label-md">
+        <span class="text-on-surface">System permissions</span>
+        <span class="text-primary">4 / 4 granted</span>
+      </div>
+      <div class="flex items-center justify-between font-mono text-label-md">
+        <span class="text-on-surface">Device keep-alive guide</span>
+        <span class="text-secondary">Pixel / OEM &gt;</span>
+      </div>
+    </section>
+
+    <!-- Data Transparency: Capabilities Table -->
+    <section class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-mono text-label-md text-primary uppercase">DATA TRANSPARENCY · CAPABILITIES</h2>
+        <span class="font-mono text-label-sm text-on-surface-dim">Pixel 8</span>
+      </div>
+      <div class="flex flex-col divide-y divide-border font-mono text-label-sm">
+        <div class="py-1.5 flex items-center justify-between gap-2">
+          <div><p class="text-on-surface">Total RAM / ZRAM</p><p class="text-on-surface-dim">ActivityManager.MemoryInfo</p></div>
+          <span class="px-1.5 py-0.5 rounded-sm border border-primary text-primary shrink-0">[LIVE]</span>
+        </div>
+        <div class="py-1.5 flex items-center justify-between gap-2">
+          <div><p class="text-on-surface">Per-app RAM &amp; CPU %</p><p class="text-on-surface-dim">Requires Shizuku dumpsys meminfo</p></div>
+          <span class="px-1.5 py-0.5 rounded-sm border border-warning text-warning shrink-0">[SHIZUKU]</span>
+        </div>
+        <div class="py-1.5 flex items-center justify-between gap-2">
+          <div><p class="text-on-surface">Live Frame Rate (FPS)</p><p class="text-on-surface-dim">SurfaceFlinger frame timings</p></div>
+          <span class="px-1.5 py-0.5 rounded-sm border border-purple text-purple shrink-0">[EXPERIMENTAL]</span>
+        </div>
+        <div class="py-1.5 flex items-center justify-between gap-2">
+          <div><p class="text-on-surface">CPU Die Temperature</p><p class="text-on-surface-dim">Blocked by SELinux thermal zone</p></div>
+          <span class="px-1.5 py-0.5 rounded-sm border border-on-surface-dim text-on-surface-muted shrink-0">[N/A]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appearance & Units -->
+    <section class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 class="font-mono text-label-md text-primary uppercase">APPEARANCE &amp; UNITS</h2>
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-md text-on-surface">Accent color</span>
+        <div class="flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-primary border border-on-surface"></span>
+          <span class="w-4 h-4 rounded-full bg-secondary"></span>
+          <span class="w-4 h-4 rounded-full bg-warning"></span>
+          <span class="w-4 h-4 rounded-full bg-on-surface"></span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-md text-on-surface">Scanline effect (3%)</span>
+        <button type="button" role="switch" aria-checked="true" aria-label="Scanline effect" class="relative inline-flex items-center w-10 h-5 rounded-full bg-primary border border-primary"><span class="inline-block w-3.5 h-3.5 translate-x-5 rounded-full bg-on-primary"></span></button>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-md text-on-surface">AMOLED pure black</span>
+        <button type="button" role="switch" aria-checked="false" aria-label="AMOLED black" class="relative inline-flex items-center w-10 h-5 rounded-full bg-surface-elevated border border-border"><span class="inline-block w-3.5 h-3.5 translate-x-1 rounded-full bg-on-surface-muted"></span></button>
+      </div>
+      <div class="flex items-center justify-between pt-1 border-t border-border font-mono text-label-md">
+        <span class="text-on-surface">Units</span>
+        <span class="text-on-surface-muted">°C · MB/GB</span>
+      </div>
+    </section>
+
+    <!-- About -->
+    <footer class="bg-surface border border-border rounded p-gutter-md flex items-center justify-between font-mono text-label-sm">
+      <span class="text-on-surface-muted">TERMINUX v1.0.4</span>
+      <span class="text-primary tabular-nums">terminux footprint: 22 MB RAM · 0.4% CPU</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

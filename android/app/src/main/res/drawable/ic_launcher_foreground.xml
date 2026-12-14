@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TERMINUX launcher foreground: a ">_" prompt in phosphor green, inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#39FF88"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M37,40L51,54L37,68"/>
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#39FF88"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M57,68L72,68"/>
+</vector>

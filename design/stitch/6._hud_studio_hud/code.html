@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERMINUX — HUD Studio (HUD)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0A0E0C',
+        'surface': '#111714',
+        'surface-elevated': '#18201C',
+        'surface-tint': '#14221B',
+        'border': '#1F2A24',
+        'border-subtle': '#16201B',
+        'primary': '#39FF88',
+        'on-primary': '#00210B',
+        'primary-dim': '#2BA862',
+        'secondary': '#22D3EE',
+        'on-secondary': '#00242A',
+        'warning': '#FFB020',
+        'on-warning': '#241A00',
+        'error': '#FF4D5E',
+        'on-error': '#2A0005',
+        'purple': '#A78BFA',
+        'on-purple': '#1E1042',
+        'network': '#60A5FA',
+        'on-network': '#0A1E3A',
+        'on-surface': '#E2ECE6',
+        'on-surface-muted': '#83968B',
+        'on-surface-dim': '#758A7E',
+        'cyan-tint': '#0E252A',
+        'cyan-tint-mid': '#12363E',
+        'cyan-tint-high': '#164A56',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'headline': ['"JetBrains Mono"', 'sans-serif'],
+        'title': ['"JetBrains Mono"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-stat': ['26px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'cursor-blink': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'cursor-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'cursor-blink': 'steps(2, start)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .cursor-blink { animation: blink 1s steps(2, start) infinite; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] max-w-[412px] mx-auto bg-background flex flex-col justify-between pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md border-b border-border flex items-start justify-between gap-gutter-sm">
+      <div>
+        <p class="font-mono text-label-md text-primary-dim">root@terminux:~$ hud --studio</p>
+        <h1 class="font-headline text-headline-lg text-on-surface mt-0.5">
+          HUD STUDIO<span class="text-primary cursor-blink ml-0.5">▌</span>
+        </h1>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 bg-surface border border-border rounded text-on-surface-muted hover:text-primary hover:border-primary">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Live Preview Area (Mock Android Home Screen with Snap Guides) -->
+      <section aria-label="Live HUD preview" class="relative h-44 bg-surface-elevated border border-border rounded overflow-hidden p-3 flex flex-col justify-between">
+        <!-- Snap guides -->
+        <div class="absolute inset-x-0 top-3 border-t border-dashed border-primary-dim opacity-60 pointer-events-none"></div>
+        <div class="absolute inset-y-0 left-3 border-l border-dashed border-primary-dim opacity-60 pointer-events-none"></div>
+
+        <!-- Draggable HUD Overlay -->
+        <div class="relative z-10 self-start bg-background/80 border border-primary-dim rounded px-2.5 py-1 flex items-center gap-2 font-mono text-label-sm shadow">
+          <span class="text-secondary tabular-nums">RAM 65%</span>
+          <span class="text-on-surface-dim">·</span>
+          <span class="text-primary tabular-nums">CPU 34%</span>
+          <span class="text-on-surface-dim">·</span>
+          <span class="text-warning tabular-nums">38°C</span>
+          <span class="text-on-surface-dim">·</span>
+          <span class="text-purple tabular-nums">60FPS</span>
+        </div>
+
+        <!-- Mock Android Home Screen Icons -->
+        <div class="grid grid-cols-4 gap-3 pt-4">
+          <div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded bg-surface border border-border"></div><span class="font-mono text-label-sm text-on-surface-dim">Phone</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded bg-surface border border-border"></div><span class="font-mono text-label-sm text-on-surface-dim">Chrome</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded bg-surface border border-border"></div><span class="font-mono text-label-sm text-on-surface-dim">Camera</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded bg-surface border border-border"></div><span class="font-mono text-label-sm text-on-surface-dim">Play</span></div>
+        </div>
+        <span class="absolute bottom-1.5 right-2 font-mono text-label-sm text-on-surface-dim">DRAG TO SNAP</span>
+      </section>
+
+      <!-- METRICS Toggle Chips -->
+      <section class="flex flex-col gap-1.5">
+        <h2 class="font-mono text-label-md text-on-surface-muted uppercase">METRICS</h2>
+        <div class="flex flex-wrap gap-1.5 font-mono text-label-sm">
+          <button type="button" class="px-2 py-1 rounded-sm bg-surface-tint border border-secondary text-secondary">RAM %</button>
+          <button type="button" class="px-2 py-1 rounded-sm bg-surface-tint border border-primary text-primary">CPU % [SHIZUKU]</button>
+          <button type="button" class="px-2 py-1 rounded-sm bg-surface-tint border border-warning text-warning">TEMP</button>
+          <button type="button" class="px-2 py-1 rounded-sm bg-surface-tint border border-purple text-purple">FPS [SHIZUKU]</button>
+          <button type="button" class="px-2 py-1 rounded-sm bg-surface border border-border text-on-surface-muted">NET ↑↓</button>
+          <button type="button" class="px-2 py-1 rounded-sm bg-surface border border-border text-on-surface-muted">BATTERY %</button>
+        </div>
+      </section>
+
+      <!-- LAYOUT 4 Preview Thumbnails -->
+      <section class="flex flex-col gap-1.5">
+        <h2 class="font-mono text-label-md text-on-surface-muted uppercase">LAYOUT</h2>
+        <div class="grid grid-cols-4 gap-1.5 font-mono text-label-sm">
+          <button type="button" class="p-2 rounded bg-surface-tint border border-primary flex flex-col items-center gap-1.5">
+            <div class="w-full h-2.5 rounded-full bg-primary"></div>
+            <span class="text-primary">Pill</span>
+          </button>
+          <button type="button" class="p-2 rounded bg-surface border border-border flex flex-col items-center gap-1.5">
+            <div class="w-6 h-4 rounded-sm bg-surface-elevated border border-on-surface-dim"></div>
+            <span class="text-on-surface-muted">Stack</span>
+          </button>
+          <button type="button" class="p-2 rounded bg-surface border border-border flex flex-col items-center gap-1.5">
+            <div class="w-4 h-4 rounded-full border-2 border-secondary"></div>
+            <span class="text-on-surface-muted">Mini</span>
+          </button>
+          <button type="button" class="p-2 rounded bg-surface border border-border flex flex-col items-center gap-1.5">
+            <svg viewBox="0 0 24 12" class="w-6 h-3"><polyline points="0,10 8,4 16,8 24,2" fill="none" stroke="#39FF88" stroke-width="1.5"></polyline></svg>
+            <span class="text-on-surface-muted">Graph</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STYLE Controls -->
+      <section class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-mono text-label-md text-on-surface-muted uppercase">STYLE</h2>
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-mono text-label-md text-on-surface">Opacity</span>
+          <div class="flex items-center gap-2 flex-1 max-w-[180px]">
+            <input type="range" min="20" max="80" value="70" aria-label="HUD Opacity" class="w-full accent-primary">
+            <span class="font-mono text-label-sm text-primary tabular-nums">70%</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-md text-on-surface">Size</span>
+          <div class="inline-flex bg-background border border-border rounded-sm p-0.5 font-mono text-label-sm">
+            <button type="button" class="px-2 py-0.5 rounded-sm bg-surface-tint text-primary">S</button>
+            <button type="button" class="px-2 py-0.5 rounded-sm text-on-surface-muted">M</button>
+            <button type="button" class="px-2 py-0.5 rounded-sm text-on-surface-muted">L</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-md text-on-surface">Color-code by load</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Color-code by load" class="relative inline-flex items-center w-10 h-5 rounded-full bg-primary border border-primary">
+            <span class="inline-block w-3.5 h-3.5 translate-x-5 rounded-full bg-on-primary"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- BEHAVIOR Controls -->
+      <section class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-mono text-label-md text-on-surface-muted uppercase">BEHAVIOR</h2>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-md text-on-surface">Snap to edge</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Snap to edge" class="relative inline-flex items-center w-10 h-5 rounded-full bg-primary border border-primary"><span class="inline-block w-3.5 h-3.5 translate-x-5 rounded-full bg-on-primary"></span></button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-md text-on-surface">Lock position (click-through)</span>
+          <button type="button" role="switch" aria-checked="false" aria-label="Lock position" class="relative inline-flex items-center w-10 h-5 rounded-full bg-surface-elevated border border-border"><span class="inline-block w-3.5 h-3.5 translate-x-1 rounded-full bg-on-surface-muted"></span></button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-md text-on-surface">Auto-hide on fullscreen video</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Auto-hide on fullscreen video" class="relative inline-flex items-center w-10 h-5 rounded-full bg-primary border border-primary"><span class="inline-block w-3.5 h-3.5 translate-x-5 rounded-full bg-on-primary"></span></button>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-border">
+          <div>
+            <p class="font-mono text-label-md text-on-surface">Update rate</p>
+            <p class="font-body text-body-sm text-on-surface-muted">slower = less battery</p>
+          </div>
+          <div class="inline-flex bg-background border border-border rounded-sm p-0.5 font-mono text-label-sm">
+            <button type="button" class="px-1.5 py-0.5 text-on-surface-muted">0.5s</button>
+            <button type="button" class="px-1.5 py-0.5 bg-surface-tint text-primary rounded-sm">1s</button>
+            <button type="button" class="px-1.5 py-0.5 text-on-surface-muted">2s</button>
+            <button type="button" class="px-1.5 py-0.5 text-on-surface-muted">5s</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Big Bottom Toggle -->
+      <section class="flex flex-col gap-1.5 pb-gutter-sm">
+        <button type="button" class="w-full py-gutter-md bg-primary text-on-primary font-mono text-title-md font-bold rounded border border-primary flex items-center justify-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-on-primary"></span>
+          <span>HUD: ON</span>
+        </button>
+        <p class="font-body text-body-sm text-on-surface-muted text-center text-balance">
+          HUD keeps running after you close Terminux. Turn it off only here.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (Shared Shell) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[412px] bg-surface border-t border-border grid grid-cols-4 px-2 py-1.5 z-30">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-mono">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+        <span class="text-label-sm">DASH</span>
+      </a>
+      <a href="../performance/Performance.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-mono">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+        <span class="text-label-sm">PERF</span>
+      </a>
+      <a href="../processes/Processes.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-mono">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg>
+        <span class="text-label-sm">PROCS</span>
+      </a>
+      <a href="../hud-studio/HudStudio.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-sm bg-surface-tint text-primary font-mono">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="text-label-sm">HUD</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

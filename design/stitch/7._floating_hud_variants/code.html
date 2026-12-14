@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERMINUX — Floating HUD Variants</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0A0E0C',
+        'surface': '#111714',
+        'surface-elevated': '#18201C',
+        'surface-tint': '#14221B',
+        'border': '#1F2A24',
+        'border-subtle': '#16201B',
+        'primary': '#39FF88',
+        'on-primary': '#00210B',
+        'primary-dim': '#2BA862',
+        'secondary': '#22D3EE',
+        'on-secondary': '#00242A',
+        'warning': '#FFB020',
+        'on-warning': '#241A00',
+        'error': '#FF4D5E',
+        'on-error': '#2A0005',
+        'purple': '#A78BFA',
+        'on-purple': '#1E1042',
+        'network': '#60A5FA',
+        'on-network': '#0A1E3A',
+        'on-surface': '#E2ECE6',
+        'on-surface-muted': '#83968B',
+        'on-surface-dim': '#758A7E',
+        'cyan-tint': '#0E252A',
+        'cyan-tint-mid': '#12363E',
+        'cyan-tint-high': '#164A56',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+        'headline': ['"JetBrains Mono"', 'sans-serif'],
+        'title': ['"JetBrains Mono"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-stat': ['26px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'cursor-blink': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'cursor-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'cursor-blink': 'steps(2, start)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] max-w-[412px] mx-auto bg-background flex flex-col gap-gutter-md p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="border-b border-border pb-gutter-sm">
+      <p class="font-mono text-label-md text-primary-dim">root@terminux:~$ hud --overlays</p>
+      <h1 class="font-headline text-headline-lg text-on-surface mt-0.5">FLOATING HUD VARIANTS</h1>
+    </header>
+
+    <!-- (a) Android Home Screen + Pill + Long-Press Menu -->
+    <section class="flex flex-col gap-1.5">
+      <div class="flex justify-between font-mono text-label-sm text-on-surface-muted">
+        <span>(a) HOME SCREEN · PILL + LONG-PRESS</span>
+        <span class="text-primary">70% OPACITY</span>
+      </div>
+      <div class="relative h-40 bg-surface-elevated border border-border rounded p-3 flex flex-col justify-between">
+        <!-- Pill HUD -->
+        <div class="self-start bg-background/85 border border-border rounded px-2.5 py-1 flex items-center gap-2 font-mono text-label-sm">
+          <span class="text-secondary tabular-nums">RAM 65%</span>
+          <span class="text-on-surface-dim">·</span>
+          <span class="text-primary tabular-nums">CPU 34%</span>
+          <span class="text-on-surface-dim">·</span>
+          <span class="text-warning tabular-nums">38°C</span>
+          <span class="text-on-surface-dim">·</span>
+          <span class="text-purple tabular-nums">60FPS</span>
+        </div>
+
+        <!-- Long-press Menu -->
+        <div class="self-start bg-surface border border-primary-dim rounded px-2 py-1.5 flex items-center gap-2 font-mono text-label-sm text-on-surface shadow-lg">
+          <span class="text-primary">Move</span>
+          <span class="text-on-surface-dim">·</span>
+          <span>Collapse</span>
+          <span class="text-on-surface-dim">·</span>
+          <span>Open Terminux</span>
+          <span class="text-on-surface-dim">·</span>
+          <span class="text-warning">Hide 10 min</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- (b) Landscape Mobile Game + Mini & Graph -->
+    <section class="flex flex-col gap-1.5">
+      <div class="flex justify-between font-mono text-label-sm text-on-surface-muted">
+        <span>(b) LANDSCAPE GAME · MINI &amp; GRAPH</span>
+        <span class="text-purple">60 FPS</span>
+      </div>
+      <div class="relative h-32 bg-surface border border-border rounded p-3 flex items-start justify-between">
+        <!-- Mini Ring Progress -->
+        <div class="flex items-center gap-2 bg-background/85 border border-border rounded-full px-2 py-1">
+          <div class="w-6 h-6 rounded-full border-2 border-purple flex items-center justify-center font-mono text-label-sm text-purple tabular-nums">60</div>
+          <span class="font-mono text-label-sm text-on-surface-muted">FPS</span>
+        </div>
+
+        <!-- Graph Micro Sparklines Card -->
+        <div class="bg-background/85 border border-border rounded p-2 w-36 flex flex-col gap-1 font-mono text-label-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-primary">CPU</span>
+            <svg viewBox="0 0 50 10" class="w-12 h-2.5"><polyline points="0,8 12,4 25,6 38,3 50,5" fill="none" stroke="#39FF88" stroke-width="1.5"></polyline></svg>
+            <span class="text-primary tabular-nums">34%</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-secondary">RAM</span>
+            <svg viewBox="0 0 50 10" class="w-12 h-2.5"><polyline points="0,5 15,5 30,4 50,4" fill="none" stroke="#22D3EE" stroke-width="1.5"></polyline></svg>
+            <span class="text-secondary tabular-nums">65%</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-purple">FPS</span>
+            <svg viewBox="0 0 50 10" class="w-12 h-2.5"><polyline points="0,3 15,3 30,4 50,3" fill="none" stroke="#A78BFA" stroke-width="1.5"></polyline></svg>
+            <span class="text-purple tabular-nums">60</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (c) Web Browser + Stack HUD -->
+    <section class="flex flex-col gap-1.5">
+      <div class="flex justify-between font-mono text-label-sm text-on-surface-muted">
+        <span>(c) WEB BROWSER · STACK CARD</span>
+        <span class="text-secondary">PINNED</span>
+      </div>
+      <div class="relative h-36 bg-surface border border-border rounded p-3 flex flex-col justify-between">
+        <div class="w-full h-5 bg-surface-elevated border border-border rounded-sm px-2 flex items-center font-mono text-label-sm text-on-surface-dim">
+          https://developer.android.com/
+        </div>
+        <!-- Stack Card -->
+        <div class="self-end bg-background/90 border border-border rounded p-2 w-32 flex flex-col gap-0.5 font-mono text-label-sm">
+          <div class="flex justify-between"><span class="text-on-surface-dim">RAM</span><span class="text-secondary tabular-nums">65%</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-dim">CPU</span><span class="text-primary tabular-nums">34%</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-dim">TEMP</span><span class="text-warning tabular-nums">38.4°C</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-dim">NET</span><span class="text-network tabular-nums">4.2M</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Android Notification -->
+    <section class="flex flex-col gap-1.5">
+      <span class="font-mono text-label-sm text-on-surface-muted">PERSISTENT FOREGROUND NOTIFICATION</span>
+      <div class="bg-surface-elevated border border-border rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span class="font-mono text-label-md text-on-surface font-semibold">Terminux HUD running</span>
+          </div>
+          <p class="font-mono text-label-sm text-on-surface-muted tabular-nums">RAM 65% · CPU 34% · 1s tick</p>
+        </div>
+        <button type="button" class="px-2.5 py-1 bg-background border border-error text-error font-mono text-label-sm rounded-sm hover:bg-surface">
+          STOP HUD
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+
+</body></html>
